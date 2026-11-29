@@ -1,0 +1,45 @@
+{
+    "configSim": {
+        "mobilityModel": "const",
+        "enableGym": true,
+        "path": "/scratch/fw-phd/",
+        "RemotStManager": "id",
+        "wifiStandard": "WIFI_STANDARD_80211ac",
+        "trafficProtocol": "udp",
+        "fixedMCS": 2
+    },
+    "defaultValues": {
+        "openGymPort": 5555,
+        "simSeed": 1,
+        "channelBW": 160,
+        "GuardInterval": 800,
+        "wifiChannelNumber": 50,
+        "PN": -85,
+        "antennaGain": 0.0,
+        "txpower": 20.0,
+        "simRun": 1,
+        "simDuration": 100
+    },
+    "UENodes": [
+        {"id": 0, "position": [28.4, 247.3, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 1, "position": [136.1, 59.1, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 2, "position": [274.7, 186.7, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 3, "position": [101.6, 141.4, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 4, "position": [229.3, 26.8, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 5, "position": [69.4, 286.9, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 6, "position": [174.9, 102.8, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 7, "position": [203.5, 214.3, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 8, "position": [14.8, 125.2, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 9, "position": [264.8, 280.7, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 10, "position": [118.9, 194.5, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 11, "position": [49.0, 83.8, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 12, "position": [157.4, 258.4, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 13, "position": [284.2, 67.4, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 14, "position": [95.5, 10.3, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 15, "position": [189.8, 149.2, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 16, "position": [25.6, 228.8, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 17, "position": [248.9, 167.5, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 18, "position": [140.2, 116.8, 1.0], "SNR": 11, "DataRate": "58.5Mbps"},
+        {"id": 19, "position": [88.3, 208.1, 1.0], "SNR": 11, "DataRate": "58.5Mbps"}
+    ]
+}

@@ -1,0 +1,136 @@
+MIT License
+
+Copyright (c) 2025-2026 Kamran Shafafi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+
+THIRD-PARTY COMPONENTS
+
+This project incorporates the following third-party components, each governed by
+their respective licenses:
+
+1. Roboflow API
+   - Licensed under: Roboflow Terms of Service
+   - Usage: Vehicle detection model inference
+   - Website: https://roboflow.com
+
+2. OpenCV (Open Source Computer Vision Library)
+   - Licensed under: Apache License 2.0
+   - Usage: Image processing and computer vision operations
+   - Website: https://opencv.org
+
+3. NumPy
+   - Licensed under: BSD 3-Clause License
+   - Usage: Numerical computing and array operations
+   - Website: https://numpy.org
+
+4. NS-3 Network Simulator
+   - Licensed under: GNU General Public License v2.0
+   - Usage: Network simulation and performance evaluation
+   - Website: https://www.nsnam.org
+   - Note: NS-3 components used in this project are compatible with MIT licensing
+
+5. nlohmann/json
+   - Licensed under: MIT License
+   - Usage: JSON parsing and configuration management
+   - Website: https://github.com/nlohmann/json
+
+6. Matplotlib
+   - Licensed under: Python Software Foundation License
+   - Usage: Data visualization and plotting
+   - Website: https://matplotlib.org
+
+7. SciPy
+   - Licensed under: BSD 3-Clause License  
+   - Usage: Scientific computing and optimization
+   - Website: https://scipy.org
+
+================================================================================
+
+RESEARCH AND ACADEMIC USE
+
+This software is specifically designed for research and academic purposes in the
+fields of:
+- Wireless communication systems
+- UAV positioning and optimization
+- Network performance analysis
+- Computer vision applications in telecommunications
+
+When using this software for academic research, please cite appropriately:
+
+@software{vtopa2024,
+  title={VTOPA: Vehicle and Terrain Optimization for Positioning and Analysis},
+  author={VTOPA Contributors},
+  year={2024},
+  license={MIT},
+  url={[Repository URL]}
+}
+
+================================================================================
+
+COMMERCIAL USE
+
+Commercial use of this software is permitted under the MIT License terms.
+However, users should ensure compliance with third-party component licenses,
+particularly:
+
+- Roboflow API usage may require commercial licensing
+- Ensure NS-3 GPLv2 compatibility for commercial distributions
+- Review all third-party terms for commercial deployment
+
+================================================================================
+
+LIABILITY AND WARRANTY DISCLAIMER
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+THE AUTHORS AND CONTRIBUTORS SHALL NOT BE LIABLE FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA,
+OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+================================================================================
+
+EXPORT CONTROL
+
+This software may be subject to export control regulations. Users are
+responsible for ensuring compliance with applicable export control laws and
+regulations in their jurisdiction.
+
+================================================================================
+
+CONTRIBUTIONS
+
+By contributing to this project, contributors agree that their contributions
+will be licensed under the same MIT License that covers the project.
+Contributors retain copyright ownership of their contributions while granting
+the project the right to distribute their contributions under the MIT License.
+
+================================================================================
+
+For questions regarding licensing, please contact the project maintainers.
+
+Last updated: 2024

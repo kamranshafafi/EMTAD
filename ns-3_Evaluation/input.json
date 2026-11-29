@@ -1,0 +1,194 @@
+{
+    "ns3Sim": {
+        "logLevels": {
+            "ERROR": true,
+            "WARN": true,
+            "INFO": true,
+            "DEBUG": false
+        },
+        "defaultValues": {
+            "channelBW": 160,
+            "GuardInterval": 800,
+            "wifiChannelNumber": 50,
+            "PN": -85,
+            "antennaGain": 0.0,
+            "txpower": 20.0,
+            "simRun": 1,
+            "simDuration": 40,
+            "AppStart": 30,
+            "SimulationStopTime": 41,
+            "UENodes": [
+                {
+                    "positionVector": [5.390625, 67.06920757071548, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [69.375, 41.42509879367721, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [73.4765625, 8.087757383527455, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [71.953125, 39.255212666389355, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [25.8984375, 11.835742512479202, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [5.390625, 21.304336522462563, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [76.640625, 8.876806884359402, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [79.5703125, 7.890495008319468, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [64.5703125, 45.37034629783694, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [36.4453125, 80.68031146006656, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [81.6796875, 31.561980033277873, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [70.4296875, 8.28501975873544, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [60.0, 51.28821755407654, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [82.265625, 7.495970257903495, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [58.0078125, 35.901752287853576, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [76.40625, 35.50722753743761, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [58.359375, 21.698861272878535, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [87.890625, 7.298707882695508, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [57.7734375, 26.235895902662232, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [58.359375, 17.16182664309484, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [58.59375, 12.822054388519135, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [67.265625, 43.39772254575707, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [57.656, 52.472, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [53.5546875, 54.44441555740433, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [52.6171875, 41.62236116888519, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                },
+                {
+                    "positionVector": [24.2578125, 83.44198471297837, 1.0],
+                    "SNR": 14.0,
+                    "DataRate": "58.5Mbps"
+                }
+            ],
+            "UAVNodes": [
+                {
+                    "positionVector": [40.749378674, 54.550505343, 77.677737155]
+                }
+            ],
+            "Buildings": [
+                {
+                    "BuildingPosition": [15.234, 45.703, 31.562, 73.776, 0.0, 20.0, 5, 3, 2]
+                }
+            ]
+        },
+        "configSim": {
+            "mobilityModel": "const",
+            "path": "/scratch/uav-dynamicandvision-positioning/",
+            "RemotStManager": "id",
+            "wifiStandard": "WIFI_STANDARD_80211ac",
+            "trafficProtocol": "udp",
+            "fixedMCS":2,
+            "htDataRates": [
+                "HtMcs0",
+                "HtMcs1",
+                "HtMcs2",
+                "HtMcs3",
+                "HtMcs4",
+                "HtMcs5",
+                "HtMcs6",
+                "HtMcs7"
+            ],
+            "vhtDataRates": [
+                "VhtMcs0",
+                "VhtMcs1",
+                "VhtMcs2",
+                "VhtMcs3",
+                "VhtMcs4",
+                "VhtMcs5",
+                "VhtMcs6",
+                "VhtMcs7",
+                "VhtMcs8",
+                "VhtMcs9"
+            ]
+        }
+    }
+}

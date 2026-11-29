@@ -1,0 +1,29 @@
+{
+    "configSim": {
+        "mobilityModel": "const",
+        "enableGym": true,
+        "path": "/scratch/fw-phd/",
+        "RemotStManager": "id",
+        "wifiStandard": "WIFI_STANDARD_80211ac",
+        "trafficProtocol": "udp",
+        "fixedMCS": 2
+    },
+    "defaultValues": {
+        "openGymPort": 5555,
+        "simSeed": 1,
+        "channelBW": 160,
+        "GuardInterval": 800,
+        "wifiChannelNumber": 50,
+        "PN": -85,
+        "antennaGain": 0.0,
+        "txpower": 20.0,
+        "simRun": 1,
+        "simDuration": 100
+    },
+    "UENodes": [
+        {"id": 0, "position": [12.7, 83.4, 1.0], "SNR": 11.0, "DataRate": "3.2Mbps"},
+        {"id": 1, "position": [45.2, 19.8, 1.0], "SNR": 11.0, "DataRate": "3.2Mbps"},
+        {"id": 2, "position": [91.5, 62.3, 1.0], "SNR": 11.0, "DataRate": "3.2Mbps"},
+        {"id": 3, "position": [33.9, 47.1, 1.0], "SNR": 11.0, "DataRate": "3.2Mbps"}        
+    ]
+}
