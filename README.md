@@ -8,7 +8,7 @@ obstacles and a quality threshold rather than on simple distance.
 ## The problem
 
 Deploying too many assets wastes money; too few leaves users unserved. The usual approach fixes the
-count first and then optimises positions, which means the count is a guess. And coverage is not a
+count first and then optimizes positions, which means the count is a guess. And coverage is not a
 circle on a map: whether a user is actually served depends on line of sight through buildings and on
 the signal quality their service level needs.
 
