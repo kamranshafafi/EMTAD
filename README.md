@@ -1,119 +1,94 @@
-# EMTAD: Efficient Multi-UAV Traffic-Aware Deployment
+# EMTAD — how many assets you need, and where each one goes
 
-Code, scenario files, and figure scripts for the paper
+Given a set of users on the ground with known demand, decides two things at once: the smallest
+number of aerial assets that can serve all of them, and the 3D position of each. Built for aerial
+networks, but the shape is general — a covering problem where coverage depends on geometry,
+obstacles and a quality threshold rather than on simple distance.
 
-> K. Shafafi, A. A. Abdellatif, M. Ricardo, and R. Campos, "Joint Optimization of Multi-UAV Deployment
-> and 3D Positioning in Traffic-Aware Aerial Networks," in *2025 IEEE Virtual Conference on
-> Communications (VCC)*, 2025, pp. 1–6, doi: [10.1109/VCC67261.2025.11351234](https://doi.org/10.1109/VCC67261.2025.11351234).
+## The problem
 
-It is also Chapter 5 of the Ph.D. thesis of K. Shafafi (University of Porto). Release `v1.0` is the version cited in the thesis.
+Deploying too many assets wastes money; too few leaves users unserved. The usual approach fixes the
+count first and then optimises positions, which means the count is a guess. And coverage is not a
+circle on a map: whether a user is actually served depends on line of sight through buildings and on
+the signal quality their service level needs.
 
-EMTAD decides how many UAVs are needed to serve a set of ground UEs and where to place each UAV in 3D.
-It works in two stages:
+## Approach
 
-1. **Coverage-sphere intersection** (`dynamicps.py`). Each UE gets a sphere whose radius is the largest
-   UAV–UE distance that still gives the SNR its MCS needs (free-space model, Tx power, noise power,
-   and carrier frequency from the scenario file). The script searches the groups of UEs whose spheres
-   intersect, from the full set down to pairs, and picks the smallest number of intersection areas that
-   covers every UE. Each area is a candidate UAV, and its points are the candidate UAV positions.
-2. **Particle search for the UAV positions** (`pso.py`). Within each area, 30 particles visit the
-   candidate points for 100 iterations. A point is kept when the urban LoS probability
-   (c1 = 9.6, c2 = 0.28) exceeds 0.9 for the required number of UEs. If no point qualifies, the
-   requirement is relaxed one UE at a time, up to three NLoS UEs. The kept points are ranked by LoS
-   count, then by mean distance to the UEs.
+Two stages, run in sequence.
 
-## Contents
+**Stage 1 — coverage geometry and minimum cover** (`dynamicps.py`). Each user gets a sphere whose
+radius is the furthest an asset can sit and still deliver the signal quality that user's service
+level requires, derived from transmit power, noise and carrier frequency. The search then finds
+groups of users whose spheres intersect, working down from the full set to pairs, and picks the
+smallest number of intersection regions that covers everyone. Each region becomes a candidate asset,
+and the points inside it are its candidate positions.
+
+**Stage 2 — position search** (`pso.py`). Within each region, 30 particles explore the candidate
+points over 100 iterations. A point is kept when the urban line-of-sight probability exceeds 0.9 for
+the required number of users. If nothing qualifies, the requirement relaxes one user at a time, up to
+three without line of sight. Surviving points are ranked by line-of-sight count, then by mean
+distance to users.
+
+## Results
+
+Evaluated across three scenario families: increasing service-quality requirements, increasing venue
+size from 100 m to 500 m, and increasing user count from 20 to 60. Each deployment is then measured
+for delivered throughput in ns-3.38, averaged over 30 runs per scenario.
+
+Stage 1 is deterministic for a given scenario. Its runtime grows with the number of user groups it
+tests, up to 2^N, so dense scenarios with tight coverage spheres can take hours. Stage 2 draws
+particles without a fixed seed, so chosen positions vary between runs.
+
+## Repository structure
 
 | Folder / file | What it is |
 |---|---|
-| `dynamicps.py` | Stage 1: coverage spheres, intersection areas, smallest set of areas that covers all UEs |
-| `pso.py` | Stage 2: UAV position within each area |
-| `run_all.sh` | Runs both stages on the scenario files, writes to `output/` |
-| `scenarios/` | Scenario files (UE positions, SNR threshold, Wi-Fi and ns-3 settings) |
-| `figures/` | Scripts that draw the paper figures from the values reported in the paper, and the figures |
-| `variants/` | Two other versions of stage 1 from development: `dynamicps1.py` (compact minimum-cover search), `dynamicps2.py` (vectorized, multiprocessing) |
-| `ns-3_Evaluation/` | ns-3 program for the throughput evaluation (shared with [VTOPA](https://github.com/kamranshafafi/VTOPA)) |
+| `dynamicps.py` | Stage 1 — coverage spheres, intersection regions, minimum cover |
+| `pso.py` | Stage 2 — position search within each region |
+| `run_all.sh` | Runs both stages across the scenario files, writing to `output/` |
+| `scenarios/` | Scenario definitions: user positions, quality thresholds, radio and simulation settings |
+| `figures/` | Scripts that draw the reported figures |
+| `variants/` | Two alternative stage-1 implementations from development: a compact minimum-cover search and a vectorised, multiprocessing version |
+| `ns-3_Evaluation/` | Throughput evaluation program, shared with [VTOPA](https://github.com/kamranshafafi/VTOPA) |
 
 ## Scenarios
 
-| File | Paper scenario |
+| File | What it varies |
 |---|---|
-| `InputA0.json` | Small example: 4 UEs |
-| `InputA1.json` … `InputA6.json` | Scenario A: 20 UEs in 100 m × 100 m, MCS 0 to 5 (SNR thresholds 11, 14, 18, 20, 24, 27 dB) |
-| `InputB4.json`, `InputB3.json`, `InputB2.json`, `InputB1.json` | Scenario B: 20 UEs, MCS 0, venues of 200, 300, 400, 500 m side (100 m is `InputA1.json`) |
-| `InputC1.json` … `InputC4.json` | Scenario C: 30, 40, 50, 60 UEs, MCS 0, 100 m × 100 m (20 UEs is `InputA1.json`) |
+| `InputA0.json` | Small worked example, 4 users |
+| `InputA1`–`InputA6` | Service-quality threshold, from 11 dB to 27 dB, 20 users in 100 m × 100 m |
+| `InputB1`–`InputB4` | Venue size, 200 m to 500 m per side |
+| `InputC1`–`InputC4` | User count, 30 to 60 in 100 m × 100 m |
 
-The positioning uses the `SNR` field of each UE. The `DataRate`, `channelBW`, and other `configSim`
-fields configure the ns-3 run.
+## Running it
 
-## Requirements
-
-- Python 3.8+, `numpy`, `matplotlib` (`pip install -r requirements.txt`)
-- ns-3.38 for the throughput evaluation (see `ns-3_Evaluation/`)
-
-## Running
+Requires Python 3.8+ with `numpy` and `matplotlib`, and ns-3.38 for the throughput evaluation.
 
 ```bash
-bash run_all.sh InputA0            # one scenario (a few seconds)
-bash run_all.sh                    # all scenarios
+bash run_all.sh InputA0     # one scenario, a few seconds
+bash run_all.sh             # all scenarios
 ```
 
-`dynamicps.py` and `pso.py` can also be run by hand from the folder that holds the scenario file:
+Either stage can be run on its own from the folder holding the scenario file:
 
 ```bash
-python dynamicps.py InputA1.json                    # writes pso_InputA1.json, plot_InputA1.png
-python pso.py InputA1.json pso_InputA1.json         # writes pso_results_InputA1.json and a plot
+python dynamicps.py InputA1.json                 # writes pso_InputA1.json and a plot
+python pso.py InputA1.json pso_InputA1.json      # writes pso_results_InputA1.json and a plot
 ```
 
-Stage 1 is deterministic. Its run time grows with the number of UE groups it tests (up to 2^N),
-so scenarios with many UEs or small spheres can take hours. Stage 2 draws particles with Python's
-`random` module, which is not seeded, so the chosen positions can differ between runs.
+Throughput evaluation: copy `ns-3_Evaluation/` into `ns-3-dev/scratch/uav-dynamicandvision-positioning/`,
+then build and run. Each call repeats the simulation 30 times. A deployment with K assets is run once
+per asset, using the positions from `pso_results_<scenario>.json`.
 
-## Figures
+## Stack
 
-```bash
-cd figures
-python fig2.py; python fig2.1.py    # Scenario A: number of UAVs; average throughput
-python fig3.py; python fig3.1.py    # Scenario B
-python fig4.py; python fig4.1.py    # Scenario C
-```
+Python, NumPy, matplotlib, ns-3.38, C++.
 
-The scripts hold the values reported in the paper. The throughput values are means over 30 ns-3 runs
-per scenario.
+## Reference
 
-## ns-3 evaluation
-
-`ns-3_Evaluation/` holds the ns-3.38 program (`newsim.cc`, `simconf.cc/.h`, `simlogs.cc/.h`) and an
-example `input.json`. The program simulates one UAV and its UEs per run, so a deployment with K UAVs
-is run once per UAV, with the UAV position from `pso_results_<scenario>.json` and the UEs of its area.
-Copy the folder to `ns-3-dev/scratch/uav-dynamicandvision-positioning/` (the program reads
-`input.json` from there), then from `ns-3-dev/`:
-
-```bash
-./ns3 configure --build-profile=optimized
-./ns3 build
-./ns3 run uav-dynamicandvision-positioning
-```
-
-Each call repeats the simulation 30 times (runs 1 to 30, seed 10 + run).
-
-## Citation
-
-```bibtex
-@inproceedings{shafafi2025emtad,
-  author    = {Shafafi, Kamran and Abdellatif, Alaa Awad and Ricardo, Manuel and Campos, Rui},
-  booktitle = {2025 IEEE Virtual Conference on Communications (VCC)},
-  title     = {Joint Optimization of Multi-UAV Deployment and 3D Positioning in Traffic-Aware Aerial Networks},
-  year      = {2025},
-  pages     = {1-6},
-  doi       = {10.1109/VCC67261.2025.11351234}
-}
-```
+The method is published, peer-reviewed, in the *2025 IEEE Virtual Conference on Communications*
+([DOI](https://doi.org/10.1109/VCC67261.2025.11351234)).
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
-
-## Contact
-
-Kamran Shafafi, kamran.shafafi@inesctec.pt
+MIT — see [LICENSE](LICENSE).
